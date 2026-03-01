@@ -1,0 +1,107 @@
+{
+  "slug": "demo-creator",
+  "name": "Luna's Code Cafe",
+  "tagline": "Fuel my late-night coding sessions",
+  "avatar": "🌙",
+  "currency": "USD",
+  "menu": [
+    {
+      "id": "coffee",
+      "name": "Coffee",
+      "emoji": "☕",
+      "items": [
+        {
+          "id": "espresso",
+          "name": "Espresso",
+          "description": "Bold, dark, and straight to the point.",
+          "image": "☕",
+          "priceInCents": 200,
+          "extras": [
+            { "id": "extra-shot", "name": "Extra shot", "emoji": "💪", "priceInCents": 100 },
+            { "id": "oat-milk", "name": "Oat milk", "emoji": "🥛", "priceInCents": 50 }
+          ]
+        },
+        {
+          "id": "flat-white",
+          "name": "Flat White",
+          "description": "Smooth, velvety, classic. The dev's best friend.",
+          "image": "🤍",
+          "priceInCents": 300,
+          "extras": [
+            { "id": "extra-shot", "name": "Extra shot", "emoji": "💪", "priceInCents": 100 },
+            { "id": "vanilla-syrup", "name": "Vanilla syrup", "emoji": "🍦", "priceInCents": 75 },
+            { "id": "oat-milk", "name": "Oat milk", "emoji": "🥛", "priceInCents": 50 }
+          ]
+        },
+        {
+          "id": "cappuccino",
+          "name": "Cappuccino",
+          "description": "Frothy, warm, perfectly balanced.",
+          "image": "☁️",
+          "priceInCents": 350,
+          "extras": [
+            { "id": "extra-shot", "name": "Extra shot", "emoji": "💪", "priceInCents": 100 },
+            { "id": "cinnamon", "name": "Cinnamon sprinkle", "emoji": "✨", "priceInCents": 25 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tea",
+      "name": "Tea",
+      "emoji": "🍵",
+      "items": [
+        {
+          "id": "matcha-latte",
+          "name": "Matcha Latte",
+          "description": "Green, zen, earthy goodness.",
+          "image": "🍃",
+          "priceInCents": 400,
+          "extras": [
+            { "id": "extra-matcha", "name": "Double matcha", "emoji": "🍃", "priceInCents": 150 },
+            { "id": "oat-milk", "name": "Oat milk", "emoji": "🥛", "priceInCents": 50 }
+          ]
+        },
+        {
+          "id": "chai-latte",
+          "name": "Chai Latte",
+          "description": "Spiced, warm, and soul-soothing.",
+          "image": "🫖",
+          "priceInCents": 350,
+          "extras": [
+            { "id": "extra-spice", "name": "Extra spice", "emoji": "🌶️", "priceInCents": 50 },
+            { "id": "honey", "name": "Honey drizzle", "emoji": "🍯", "priceInCents": 50 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "specials",
+      "name": "Specials",
+      "emoji": "✨",
+      "items": [
+        {
+          "id": "hot-choc",
+          "name": "Hot Chocolate",
+          "description": "A warm hug in a mug.",
+          "image": "🍫",
+          "priceInCents": 350,
+          "extras": [
+            { "id": "whipped-cream", "name": "Whipped cream", "emoji": "☁️", "priceInCents": 50 },
+            { "id": "marshmallows", "name": "Marshmallows", "emoji": "🫧", "priceInCents": 75 }
+          ]
+        },
+        {
+          "id": "affogato",
+          "name": "Affogato",
+          "description": "Espresso meets gelato. Pure joy.",
+          "image": "🍨",
+          "priceInCents": 500,
+          "extras": [
+            { "id": "extra-scoop", "name": "Extra scoop", "emoji": "🍨", "priceInCents": 200 }
+          ]
+        }
+      ]
+    }
+  ]
+}
