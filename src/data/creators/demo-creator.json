@@ -4,6 +4,16 @@
   "tagline": "Fuel my late-night coding sessions",
   "avatar": "🌙",
   "currency": "USD",
+  "socials": {
+    "twitter": "https://twitter.com/lunacodes",
+    "instagram": "https://instagram.com/lunacodes",
+    "website": "https://lunacodes.dev",
+    "email": "luna@lunacodes.dev"
+  },
+  "mascot": {
+    "image": "/images/mascot.png",
+    "message": "Hey, I'm Maria! I build things and drink way too much coffee. 30% of your donations go to Bees Abroad charity. I appreciate you being here."
+  },
   "menu": [
     {
       "id": "coffee",

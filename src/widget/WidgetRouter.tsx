@@ -45,7 +45,7 @@ export default function WidgetRouter({ creator }: WidgetRouterProps) {
   return (
     <>
       <CafeHeader creator={creator} />
-      <CafeMenu menu={creator.menu} currency={creator.currency} />
+      <CafeMenu menu={creator.menu} currency={creator.currency} socials={creator.socials} />
       <CafeCart
         currency={creator.currency}
         creatorSlug={creator.slug}

@@ -27,6 +27,35 @@ const lineVariants = {
   visible: { opacity: 1, y: 0 },
 }
 
+// TODO: Next iteration — "Order Ready" feature
+// 1. Add "Order for <name>" label at top of receipt (like a real cafe call-out)
+// 2. Add an "Order Ready!" button at the bottom of the receipt
+// 3. On click: receipt slides down and disappears (slide-down exit animation)
+// 4. Then the ordered products appear as 3D objects rotating in the center:
+//    - Use Three.js / React Three Fiber for 3D product renders
+//    - Each ordered item gets its own 3D model (coffee cup, tea cup, etc.) on a turntable
+//    - Stagger item appearances with spring physics
+//    - Add particle effects (steam, sparkles) for extra delight
+//
+// TODO: Loyalty punch card on receipt
+// - Only shown when order.donorEmail is present (email now flows through checkout)
+// - Create useLoyaltyStamps hook:
+//   - localStorage key: cafe_loyalty_{creatorSlug}_{email}
+//   - Value: { stampCount: number, lastUpdated: string }
+//   - getStampCount(creatorSlug, email) → number
+//   - addStamps(creatorSlug, email, drinksCount) → new count
+//   - STAMPS_PER_CARD = 10
+//   - Later: swap localStorage for Supabase edge function (cross-device persistence)
+// - LoyaltyCard component (rendered below receipt, above torn edge):
+//   - Grid of 10 stamp slots (2 rows x 5)
+//   - Filled stamps: coffee-colored circles with stamp icon, each with slight random
+//     rotation/offset/opacity for imperfect hand-stamped feel (seeded by index)
+//   - Empty stamps: dotted outline circles
+//   - Staggered mount animation per filled stamp (spring physics, delay per stamp)
+//   - When all 10 filled: "Free drink!" celebration message + sparkle animation
+// - Increment stamps on order completion in useStripeCheckoutStub + useWidgetCheckout
+//   (count = sum of item quantities in the order)
+
 export default function CafeReceipt({ order }: { order: CafeOrder }) {
   const barista = getBarista(order.orderId)
 

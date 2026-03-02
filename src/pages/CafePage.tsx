@@ -4,6 +4,7 @@ import CafeBackground from '@/components/cafe/CafeBackground'
 import CafeHeader from '@/components/cafe/CafeHeader'
 import CafeMenu from '@/components/cafe/CafeMenu'
 import CafeCart from '@/components/cafe/CafeCart'
+import CafeMascot from '@/components/cafe/CafeMascot'
 
 export default function CafePage() {
   const { creator, slug } = useCreatorData()
@@ -28,8 +29,9 @@ export default function CafePage() {
   return (
     <CafeBackground>
       <CafeHeader creator={creator} />
-      <CafeMenu menu={creator.menu} currency={creator.currency} />
+      <CafeMenu menu={creator.menu} currency={creator.currency} socials={creator.socials} />
       <CafeCart currency={creator.currency} creatorSlug={creator.slug} />
+      {creator.mascot && <CafeMascot mascot={creator.mascot} />}
     </CafeBackground>
   )
 }

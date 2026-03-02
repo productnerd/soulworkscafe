@@ -21,6 +21,7 @@ export function useWidgetCheckout() {
       creatorSlug: params.creatorSlug,
       items: params.items,
       donorName: params.donorName,
+      donorEmail: params.donorEmail,
       note: params.note,
       totalInCents: params.totalInCents,
       createdAt: new Date().toISOString(),

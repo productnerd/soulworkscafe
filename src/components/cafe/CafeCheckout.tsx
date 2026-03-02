@@ -20,9 +20,11 @@ export default function CafeCheckout({ currency, creatorSlug, onBack, useCheckou
   const items = useCafeCart(s => s.items)
   const totalInCents = useCafeCart(s => s.totalInCents)
   const donorName = useCafeCart(s => s.donorName)
+  const donorEmail = useCafeCart(s => s.donorEmail)
   const note = useCafeCart(s => s.note)
   const isAnonymous = useCafeCart(s => s.isAnonymous)
   const setDonorName = useCafeCart(s => s.setDonorName)
+  const setDonorEmail = useCafeCart(s => s.setDonorEmail)
   const setNote = useCafeCart(s => s.setNote)
   const setIsAnonymous = useCafeCart(s => s.setIsAnonymous)
 
@@ -36,6 +38,7 @@ export default function CafeCheckout({ currency, creatorSlug, onBack, useCheckou
       creatorSlug,
       items,
       donorName: isAnonymous ? 'Anonymous' : (donorName.trim() || 'Anonymous'),
+      donorEmail: isAnonymous ? undefined : (donorEmail.trim() || undefined),
       note: note.trim() || undefined,
       totalInCents: total,
     })
@@ -82,6 +85,25 @@ export default function CafeCheckout({ currency, creatorSlug, onBack, useCheckou
           <span className="text-sm text-kraft-600">Stay anonymous</span>
         </label>
       </div>
+
+      {/* Email (optional, for loyalty stamps) */}
+      {!isAnonymous && (
+        <div className="mb-4">
+          <label className="block text-sm font-medium text-kraft-700 mb-1.5">
+            Your email <span className="text-kraft-400">(optional)</span>
+          </label>
+          <input
+            type="email"
+            value={donorEmail}
+            onChange={e => setDonorEmail(e.target.value)}
+            placeholder="you@example.com"
+            className="w-full px-4 py-2.5 rounded-xl bg-white/60 border border-kraft-300/50 text-espresso placeholder:text-kraft-400 focus:outline-none focus:ring-2 focus:ring-caramel/30 focus:border-caramel/50"
+          />
+          <p className="text-xs text-kraft-400 mt-1">
+            No spam, only good vibes
+          </p>
+        </div>
+      )}
 
       {/* Note */}
       <div className="mb-6">

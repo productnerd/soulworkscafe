@@ -4,6 +4,7 @@ import type { CafeCartItem, CafeMenuItem } from '@/types/cafe'
 interface CafeCartState {
   items: CafeCartItem[]
   donorName: string
+  donorEmail: string
   note: string
   isAnonymous: boolean
 
@@ -13,6 +14,7 @@ interface CafeCartState {
   updateQuantity: (itemId: string, quantity: number) => void
   toggleExtra: (itemId: string, extraId: string) => void
   setDonorName: (name: string) => void
+  setDonorEmail: (email: string) => void
   setNote: (note: string) => void
   setIsAnonymous: (anon: boolean) => void
   clearCart: () => void
@@ -32,6 +34,7 @@ function calcItemTotal(item: CafeCartItem): number {
 export const useCafeCart = create<CafeCartState>((set, get) => ({
   items: [],
   donorName: '',
+  donorEmail: '',
   note: '',
   isAnonymous: false,
 
@@ -98,9 +101,10 @@ export const useCafeCart = create<CafeCartState>((set, get) => ({
   },
 
   setDonorName: (name) => set({ donorName: name }),
+  setDonorEmail: (email) => set({ donorEmail: email }),
   setNote: (note) => set({ note }),
   setIsAnonymous: (anon) => set({ isAnonymous: anon }),
-  clearCart: () => set({ items: [], donorName: '', note: '', isAnonymous: false }),
+  clearCart: () => set({ items: [], donorName: '', donorEmail: '', note: '', isAnonymous: false }),
 
   totalInCents: () => get().items.reduce((sum, item) => sum + calcItemTotal(item), 0),
   itemCount: () => get().items.reduce((sum, item) => sum + item.quantity, 0),

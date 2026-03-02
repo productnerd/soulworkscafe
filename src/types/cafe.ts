@@ -1,5 +1,17 @@
 // ── Creator ──────────────────────────────────────────────
 
+export interface CafeCreatorSocials {
+  twitter?: string
+  instagram?: string
+  website?: string
+  email?: string
+}
+
+export interface CafeMascot {
+  image: string
+  message: string
+}
+
 export interface CafeCreator {
   slug: string
   name: string
@@ -7,6 +19,8 @@ export interface CafeCreator {
   avatar: string
   currency: 'USD' | 'EUR' | 'GBP'
   menu: CafeMenuCategory[]
+  socials?: CafeCreatorSocials
+  mascot?: CafeMascot
   theme?: CafeTheme
 }
 
@@ -51,6 +65,7 @@ export interface CafeOrder {
   creatorSlug: string
   items: CafeCartItem[]
   donorName: string
+  donorEmail?: string
   note?: string
   totalInCents: number
   createdAt: string

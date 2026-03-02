@@ -6,6 +6,7 @@ export interface CheckoutParams {
   creatorSlug: string
   items: CafeCartItem[]
   donorName: string
+  donorEmail?: string
   note?: string
   totalInCents: number
 }
@@ -28,6 +29,7 @@ export function useStripeCheckoutStub() {
       creatorSlug: params.creatorSlug,
       items: params.items,
       donorName: params.donorName,
+      donorEmail: params.donorEmail,
       note: params.note,
       totalInCents: params.totalInCents,
       createdAt: new Date().toISOString(),
