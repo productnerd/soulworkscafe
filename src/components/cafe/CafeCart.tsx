@@ -2,14 +2,15 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useCafeCart, calcItemTotal } from '@/store/cafeStore'
 import { formatPrice } from '@/utils/format'
-import CafeCheckout from './CafeCheckout'
+import CafeCheckout, { type CheckoutHook } from './CafeCheckout'
 
 interface CafeCartProps {
   currency?: string
   creatorSlug: string
+  useCheckout?: CheckoutHook
 }
 
-export default function CafeCart({ currency, creatorSlug }: CafeCartProps) {
+export default function CafeCart({ currency, creatorSlug, useCheckout }: CafeCartProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [showCheckout, setShowCheckout] = useState(false)
   const items = useCafeCart(s => s.items)
@@ -159,6 +160,7 @@ export default function CafeCart({ currency, creatorSlug }: CafeCartProps) {
                     currency={currency}
                     creatorSlug={creatorSlug}
                     onBack={() => setShowCheckout(false)}
+                    useCheckout={useCheckout}
                   />
                 )}
               </div>

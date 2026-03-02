@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import type { CafeCartItem, CafeOrder } from '@/types/cafe'
 
-interface CheckoutParams {
+export interface CheckoutParams {
   creatorSlug: string
   items: CafeCartItem[]
   donorName: string

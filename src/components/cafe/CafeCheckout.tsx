@@ -1,16 +1,22 @@
 import { motion } from 'framer-motion'
 import { useCafeCart } from '@/store/cafeStore'
-import { useStripeCheckoutStub } from '@/hooks/useStripeCheckoutStub'
+import { useStripeCheckoutStub, type CheckoutParams } from '@/hooks/useStripeCheckoutStub'
 import { formatPrice } from '@/utils/format'
 import { playSound } from '@/hooks/useCafeSound'
+
+export type CheckoutHook = () => {
+  checkout: (params: CheckoutParams) => void
+  isLoading: boolean
+}
 
 interface CafeCheckoutProps {
   currency?: string
   creatorSlug: string
   onBack: () => void
+  useCheckout?: CheckoutHook
 }
 
-export default function CafeCheckout({ currency, creatorSlug, onBack }: CafeCheckoutProps) {
+export default function CafeCheckout({ currency, creatorSlug, onBack, useCheckout }: CafeCheckoutProps) {
   const items = useCafeCart(s => s.items)
   const totalInCents = useCafeCart(s => s.totalInCents)
   const donorName = useCafeCart(s => s.donorName)
@@ -20,7 +26,8 @@ export default function CafeCheckout({ currency, creatorSlug, onBack }: CafeChec
   const setNote = useCafeCart(s => s.setNote)
   const setIsAnonymous = useCafeCart(s => s.setIsAnonymous)
 
-  const { checkout, isLoading } = useStripeCheckoutStub()
+  const checkoutHook = useCheckout ?? useStripeCheckoutStub
+  const { checkout, isLoading } = checkoutHook()
   const total = totalInCents()
 
   const handlePlaceOrder = () => {

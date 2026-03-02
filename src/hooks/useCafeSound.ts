@@ -2,11 +2,16 @@ import { Howl } from 'howler'
 import { useEffect, useRef } from 'react'
 
 const sounds: Record<string, Howl> = {}
+let _baseUrl = ''
+
+export function setSoundBaseUrl(url: string) {
+  _baseUrl = url.replace(/\/$/, '')
+}
 
 function getSound(name: string): Howl {
   if (!sounds[name]) {
     sounds[name] = new Howl({
-      src: [`/sounds/${name}.mp3`],
+      src: [`${_baseUrl}/sounds/${name}.mp3`],
       volume: 0.4,
       preload: true,
     })
